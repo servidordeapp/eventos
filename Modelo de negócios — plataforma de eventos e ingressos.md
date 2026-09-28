@@ -368,7 +368,23 @@ O produtor compra os itens do evento na própria plataforma: papelaria, brindes 
 1. Pedido pago → fornecedor recebe a arte.
 2. **Prova digital:** fornecedor envia mockup no prazo combinado; produtor aprova ou pede ajuste (até 2 rodadas incluídas). Produção só começa com a prova aprovada.
 3. Status no painel e por e-mail: aguardando prova, prova enviada, aprovado, em produção, enviado (com rastreio), entregue.
-4. **Entrega ao produtor antes do evento:** o fornecedor envia ao endereço do produtor. O catálogo calcula a **data-limite de compra** de cada produto: data do evento − (prova + produção + entrega negociados) − margem de segurança (sugestão: 3 dias úteis). Depois dela, o produto fica indisponível para aquele evento, para garantir que o produtor receba a tempo de entregar os itens ao inscrito no check-in.
+4. **Entrega ao produtor antes do evento:** o fornecedor envia ao endereço do produtor. O catálogo calcula a **data-limite de compra** de cada produto contando para trás a partir da data do evento:
+
+   `data-limite = data do evento − tempo de entrega (transporte) − tempo de produção − margem de segurança`
+
+   Os tempos de entrega e de produção são os negociados com o fornecedor para aquele produto (a entrega varia pela região do produtor, conforme a tabela de frete). O tempo de produção inclui a prova digital e a aprovação da arte. Margem de segurança sugerida: 3 dias úteis.
+
+   **Badge de prazo (escassez):** todo produto mostra, no card do catálogo e na página do produto, um badge com a data-limite de compra para o evento selecionado. O tom muda conforme o prazo se aproxima, para incentivar o produtor a pedir o quanto antes:
+
+   | Tempo até a data-limite | Badge | Estilo |
+   | --- | --- | --- |
+   | Mais de 14 dias | "Pedidos disponíveis até 12/out" | Neutro |
+   | 7 a 14 dias | "Faltam 10 dias para pedir · até 12/out" | Alerta (amarelo) |
+   | 2 a 6 dias | "Últimos 3 dias para pedir · até 12/out" | Urgente (vermelho) |
+   | Último dia | "Último dia para pedir: hoje até 23h59" | Urgente (vermelho) |
+   | Prazo encerrado | "Prazo encerrado para este evento" | Produto indisponível para o evento |
+
+   O badge usa sempre a data-limite real calculada pela fórmula acima (nunca um prazo artificial), para não quebrar a confiança do produtor. No carrinho e no checkout, o badge aparece de novo em cada item, e o catálogo pode ser ordenado por "prazo mais próximo". Depois dela, o produto fica indisponível para aquele evento, para garantir que o produtor receba a tempo de entregar os itens ao inscrito no check-in.
 5. Produtor confirma o recebimento no painel (ou automático após a entrega registrada no rastreio).
 
 **Crachás nominais automáticos**
@@ -644,10 +660,10 @@ flowchart LR
 | O35 | Assistente de IA | Sugestão de preço e lote, resumos |
 | O36 | White label | Domínio, cores, logo, remetente (Premium) |
 | O37 | Plano e cobrança | Plano atual, upgrade, faturas do Premium |
-| O38 | Loja: catálogo | Categorias, busca, preço final por faixa, data-limite de compra para receber antes do evento |
-| O39 | Loja: produto | Fotos, variações, quantidade, gabarito, upload da arte |
+| O38 | Loja: catálogo | Seleção do evento, categorias, busca, preço final por faixa, badge de prazo em cada produto, ordenação por prazo mais próximo |
+| O39 | Loja: produto | Fotos, variações, quantidade, gabarito, upload da arte, badge de prazo com a data-limite |
 | O40 | Gerador de crachás | Modelo, campos, prévia com participantes reais, data de corte |
-| O41 | Loja: carrinho e pagamento | Endereço, frete por fornecedor, checkout ou saldo de vendas |
+| O41 | Loja: carrinho e pagamento | Endereço, frete por fornecedor, badge de prazo por item, checkout ou saldo de vendas |
 | O42 | Pedidos da loja | Status, aprovação da prova, rastreio, confirmação de recebimento, reclamação, notas fiscais |
 | O43 | Upsell sob demanda | Produto do catálogo, preço ao participante, variações, data de corte, pedido consolidado |
 
