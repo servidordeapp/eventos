@@ -11,7 +11,7 @@ Plataforma self-service de venda de ingressos e inscrições que trata cada even
 - **Cobrança:** grátis para eventos gratuitos; **Pro com taxa única de 6,9%**, processamento incluso, mínimo de **R$ 2,99 por pedido** (não por ingresso); **Premium** com mensalidade, taxa única de 5,9% e white label; Enterprise sob consulta.
 - **Regra de custo:** as taxas atuais do GeffinPay são fixas até a plataforma ter volume para renegociar. Todo preço deste documento cobre o gateway atual em qualquer forma de pagamento, sem subsídio.
 - **Estratégia de volume:** entrar primeiro onde já somos os mais baratos (ingressos a partir de ~R$ 38, compras em grupo, eventos anuais e gratuitos) e reduzir o mínimo quando o Pix for renegociado (seção 6.4).
-- **Loja do produtor:** papelaria, brindes e personalizados (crachás, blocos, canetas, canecas, bonés, camisetas) de fornecedores cadastrados, com arte enviada pelo produtor e **markup da plataforma sobre o preço do fornecedor**. É a primeira receita que também vem de eventos gratuitos.
+- **Loja do produtor:** papelaria, brindes e personalizados (crachás, blocos, canetas, canecas, bonés, camisetas) de fornecedores cadastrados, com arte enviada pelo produtor e entrega do fornecedor direto ao produtor. A plataforma só intermedeia e cobra **comissão de intermediação (markup) sobre o preço do fornecedor**. É a primeira receita que também vem de eventos gratuitos.
 - **Fora do escopo por decisão:** app do comprador, marketplace de descoberta, API/webhooks/integrações, WhatsApp.
 
 ## 2. Decisões já tomadas
@@ -31,9 +31,9 @@ Plataforma self-service de venda de ingressos e inscrições que trata cada even
 | Painel do patrocinador | Área própria para o patrocinador | Patrocínio mensurável para eventos médios |
 | Planos | Grátis (eventos gratuitos), Pro, Premium (com white label) + Enterprise | Detalhe na seção 5 |
 | Anti no-show | Lembretes escalonados por e-mail + score de presença no CRM | Detalhe na seção 8.2 |
-| Loja de papelaria e personalizados | Fornecedores e produtos cadastrados pelo admin; produtor compra, envia a arte, fornecedor produz e envia; plataforma cobra markup sobre o preço do fornecedor | Detalhe na seção 8.14. Não é marketplace de eventos: é um catálogo B2B curado para o produtor |
+| Loja de papelaria e personalizados | Fornecedores e produtos cadastrados pelo admin; produtor compra, envia a arte, fornecedor produz e envia ao produtor em prazo negociado para entrega no check-in; plataforma só intermedeia e cobra comissão (markup) sobre o preço do fornecedor | Detalhe na seção 8.14. Não é marketplace de eventos: é um catálogo B2B curado para o produtor. A plataforma não revende, não fabrica e não envia produtos |
 
-**Itens aprovados na rodada de perguntas:** core de venda, ingresso caravana, check-in QR web (PWA), certificados, lembretes escalonados, score de presença, recuperação de carrinho, lista de espera, Pixel/GA4/UTM, simulador de custo, antecipação paga, split para coprodutores, NPS, pré-venda para a base, importação de base (CSV), séries e passes, upsell, transferência de titularidade, cortesias e lista VIP, venda na porta (PDV web), equipe com papéis, leads do patrocinador, IA de apoio, assentos marcados, Enterprise. Na loja do produtor: pagamento por checkout ou saldo de vendas, repasse ao fornecedor após o envio, frete por tabela do fornecedor, prova digital, crachás nominais automáticos, upsell sob demanda ao participante e rastreio no painel.
+**Itens aprovados na rodada de perguntas:** core de venda, ingresso caravana, check-in QR web (PWA), certificados, lembretes escalonados, score de presença, recuperação de carrinho, lista de espera, Pixel/GA4/UTM, simulador de custo, antecipação paga, split para coprodutores, NPS, pré-venda para a base, importação de base (CSV), séries e passes, upsell, transferência de titularidade, cortesias e lista VIP, venda na porta (PDV web), equipe com papéis, leads do patrocinador, IA de apoio, assentos marcados, Enterprise. Na loja do produtor: pagamento por checkout ou saldo de vendas, saque do fornecedor liberado após o rastreio, aprovação de novos produtos pelo admin, frete por tabela do fornecedor, prova digital, crachás nominais automáticos, upsell sob demanda ao participante e rastreio no painel.
 
 **Itens recusados:** regras de taxa por estado/município embutidas, reconfirmação de presença com liberação de vaga, caução em evento gratuito, WhatsApp nativo, taxa sobre comissões de promoter, proteção de pedido, venda de cotas de patrocínio pela plataforma, tarifa por repasse.
 
@@ -211,7 +211,7 @@ Publicar que toda redução de custo do gateway vira redução do mínimo para t
 | Assinatura Premium | R$ 397–497/mês + 5,9% por pedido | Segunda maior; receita recorrente e previsível |
 | Antecipação | 1,99% (Pro) ou 1,49% (Premium) para receber em D+1 | Complementar; margem alta, risco baixo por ser só 6 dias |
 | Enterprise | Contratos negociados para grandes volumes | Pontual |
-| Loja de papelaria e personalizados | Markup da plataforma sobre o preço de custo do fornecedor, por produto; frete sem markup | Complementar no início; cresce com o número de eventos, inclusive gratuitos |
+| Loja de papelaria e personalizados | Comissão de intermediação (markup) sobre o preço do fornecedor, por produto; frete sem markup | Complementar no início; cresce com o número de eventos, inclusive gratuitos |
 
 Receitas avaliadas e recusadas: taxa sobre comissões de promoter, proteção de pedido, intermediação de cotas de patrocínio, tarifa por repasse, marketplace e publicidade.
 
@@ -337,18 +337,20 @@ Meta: aumentar a taxa de comparecimento, principalmente em eventos gratuitos, on
 
 ### 8.14 Loja de papelaria e personalizados
 
-O produtor compra os itens do evento na própria plataforma: papelaria, brindes e personalizados em geral (crachás, blocos de anotações, canetas, canecas, bonés, camisetas etc.). Ele escolhe o produto, envia a arte, o fornecedor produz e envia, e a plataforma ganha o markup.
+O produtor compra os itens do evento na própria plataforma: papelaria, brindes e personalizados em geral (crachás, blocos de anotações, canetas, canecas, bonés, camisetas etc.). Ele escolhe o produto, envia a arte, o fornecedor produz e envia direto ao produtor, e a plataforma ganha o markup.
+
+**Papel da plataforma:** só intermediação. A plataforma não revende, não fabrica e não envia produtos. O markup é a **comissão de intermediação** cobrada do produtor. O fornecedor vende o produto e o frete ao produtor e emite a nota deles; a plataforma emite a nota de serviço da comissão.
 
 **Catálogo e cadastro**
 
 - **Fase 1 (lançamento):** o admin da plataforma cadastra os fornecedores, os produtos, o preço de custo e o markup. O fornecedor usa o portal só para atender pedidos (prova, produção, rastreio, extrato).
-- **Fase 2:** o fornecedor cadastra os próprios produtos e edita preços de custo e tabela de frete. **O markup é definido só pelo admin**: o fornecedor vê o markup e o preço final, mas não os edita.
+- **Fase 2:** o fornecedor cadastra os próprios produtos e edita preços de custo e tabela de frete. **O markup é definido só pelo admin**: o fornecedor vê o markup e o preço final, mas não os edita. **Todo produto novo passa pela aprovação do admin** antes de aparecer no catálogo; o admin define o markup na aprovação.
 - **Produto:** categoria, fotos, descrição, variações (cor, tamanho, material), quantidade mínima, preço de custo por faixa de quantidade (ex.: 100, 250, 500 unidades), prazo de produção em dias úteis, gabarito de arte para download e formatos de arquivo aceitos.
-- **Fornecedor:** dados cadastrais, cadastro de recebedor no GeffinPay (para o split), endereço de origem, tabela de frete e prazos de atendimento (ex.: prova em até 2 dias úteis).
+- **Fornecedor:** dados cadastrais, cadastro de recebedor no GeffinPay (para o split), endereço de origem, tabela de frete e **prazos negociados em contrato**: prova (ex.: até 2 dias úteis), produção e entrega por produto. Esses prazos são compromisso do fornecedor e definem até quando o produtor pode comprar para receber antes do evento.
 
 **Preço**
 
-- **Preço ao produtor = preço de custo do fornecedor × (1 + markup)**, por faixa de quantidade. O produtor vê só o preço final.
+- **Preço ao produtor = preço de custo do fornecedor × (1 + markup)**, por faixa de quantidade. O catálogo e o checkout mostram o preço final; depois da compra, os documentos fiscais separam produto e frete (fornecedor) e comissão (plataforma).
 - Markup definido por produto, com padrão por categoria. Sugestão inicial: papelaria 30–40%, brindes 25–35%, têxteis 20–30%.
 - **Piso de markup: 12%.** O markup também paga o GeffinPay do pedido; com 12%, a margem continua positiva mesmo no cartão parcelado (~6,5% do custo).
 - **Frete sem markup**, pela tabela do fornecedor (faixa de CEP ou região, valor e prazo), um frete por fornecedor no carrinho.
@@ -358,15 +360,16 @@ O produtor compra os itens do evento na própria plataforma: papelaria, brindes 
 **Pagamento**
 
 - **Checkout:** Pix, boleto, cartão à vista ou 2x–6x pelo GeffinPay, mesmo preço em qualquer meio.
-- **Saldo de vendas:** o produtor usa o saldo em trânsito dos ingressos (até 50%). O valor fica reservado e é descontado no repasse D+7. Se reembolsos consumirem o saldo, a diferença é debitada dos repasses seguintes.
-- O valor fica **retido** até o envio. Quando o fornecedor informa o código de rastreio, o split libera custo + frete para o fornecedor; o markup fica com a plataforma.
+- **Saldo de vendas:** o produtor usa o saldo em trânsito dos ingressos (até 50%), por transferência interna no GeffinPay. O valor é descontado no repasse D+7. Se reembolsos consumirem o saldo, a diferença é debitada dos repasses seguintes.
+- **Split no pagamento, saque bloqueado até o rastreio:** o split do GeffinPay acontece no momento do pagamento (custo + frete para o fornecedor, markup para a plataforma). O valor do fornecedor entra no saldo dele com **saque bloqueado** até ele registrar o código de rastreio do pedido. O custo do gateway sai da parte da plataforma.
 
 **Produção e entrega**
 
 1. Pedido pago → fornecedor recebe a arte.
 2. **Prova digital:** fornecedor envia mockup no prazo combinado; produtor aprova ou pede ajuste (até 2 rodadas incluídas). Produção só começa com a prova aprovada.
 3. Status no painel e por e-mail: aguardando prova, prova enviada, aprovado, em produção, enviado (com rastreio), entregue.
-4. **Prazo x data do evento:** o catálogo mostra a data estimada de chegada (prova + produção + frete) e avisa quando ela passa da data do evento.
+4. **Entrega ao produtor antes do evento:** o fornecedor envia ao endereço do produtor. O catálogo calcula a **data-limite de compra** de cada produto: data do evento − (prova + produção + entrega negociados) − margem de segurança (sugestão: 3 dias úteis). Depois dela, o produto fica indisponível para aquele evento, para garantir que o produtor receba a tempo de entregar os itens ao inscrito no check-in.
+5. Produtor confirma o recebimento no painel (ou automático após a entrega registrada no rastreio).
 
 **Crachás nominais automáticos**
 
@@ -380,14 +383,15 @@ O produtor compra os itens do evento na própria plataforma: papelaria, brindes 
 - O item aparece como upsell no checkout do ingresso, com variações (ex.: tamanhos) e **data de corte de vendas** calculada pelo prazo de produção + frete.
 - Na data de corte, a plataforma gera o pedido consolidado ao fornecedor (quantidade por variação), pago automaticamente com o saldo de vendas do evento.
 - Se a quantidade mínima do fornecedor não for atingida, o produtor escolhe completar a diferença ou cancelar e reembolsar os participantes.
-- Entrega no endereço do produtor; distribuição no evento. O participante vê o item na área do pedido e a equipe vê no check-in o que entregar.
+- Fornecedor envia ao endereço do produtor dentro do prazo negociado; o produtor entrega ao inscrito no check-in. O participante vê o item na área do pedido e a equipe vê no check-in o que entregar (ex.: "camiseta M").
 - Receita da plataforma: markup do pedido ao fornecedor + taxa de 6,9% sobre o upsell vendido ao participante.
 
 **Cancelamento e problemas**
 
-- Antes da aprovação da prova: cancelamento com reembolso integral, menos o custo do gateway já pago.
+- Antes da aprovação da prova: cancelamento com reembolso integral, menos o custo do gateway já pago. Como o saque do fornecedor ainda está bloqueado, a parte dele é estornada do saldo.
 - Depois da aprovação: sem cancelamento (item personalizado). O produtor compra como empresa, e a regra fica no termo de uso.
 - Defeito ou divergência em relação à prova aprovada: reclamação em até 7 dias após a entrega, com fotos. A plataforma faz a mediação; o fornecedor refaz ou devolve, e a devolução é compensada nos pedidos seguintes dele.
+- **Arte é do produtor:** o produtor é responsável pela arte enviada (direitos de uso de logos e imagens), conforme o termo de uso.
 
 **Exemplos de margem (pagamento no Pix)**
 
@@ -398,7 +402,7 @@ O produtor compra os itens do evento na própria plataforma: papelaria, brindes 
 | 50 canecas a R$ 18 | R$ 900 | 30% | R$ 1.170 + R$ 50 | R$ 267,51 | R$ 214,73 |
 | 100 camisetas a R$ 28 | R$ 2.800 | 25% | R$ 3.500 + R$ 90 | R$ 697,51 | R$ 538,32 |
 
-Pagamento com saldo de vendas não passa pelo checkout; o custo de transferência interna no GeffinPay está nas premissas (seção 12).
+Pagamento com saldo de vendas não passa pelo checkout. A transferência interna no GeffinPay é possível; o custo ainda não é conhecido (seção 12).
 
 ## 9. Fluxos
 
@@ -535,20 +539,23 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  A[Produtor paga: checkout ou saldo] --> B[Valor retido]
-  B --> C[Prova aprovada e produção]
-  C --> D[Fornecedor informa rastreio]
-  D --> E[Split: custo + frete ao fornecedor]
-  D --> F[Plataforma: markup]
+  A[Produtor paga: checkout ou saldo] --> B[Split no pagamento]
+  B --> E[Fornecedor: custo + frete, saque bloqueado]
+  B --> F[Plataforma: markup]
+  E --> C[Prova aprovada e produção]
+  C --> D[Fornecedor registra rastreio]
+  D --> G[Saque do fornecedor liberado]
+  D --> H[Entrega ao produtor antes do evento]
 ```
 
-1. Produtor abre a loja a partir do evento; vê categorias, preço final por faixa e data estimada de chegada.
+1. Produtor abre a loja a partir do evento; vê categorias, preço final por faixa e só os produtos que ainda chegam antes do evento (data-limite de compra).
 2. Escolhe produto, variação e quantidade; baixa o gabarito e envia a arte.
 3. No carrinho, informa o endereço; o frete de cada fornecedor é calculado pela tabela.
-4. Paga pelo checkout ou com o saldo de vendas; o valor fica retido.
+4. Paga pelo checkout ou com o saldo de vendas; o split acontece no pagamento e o saque do fornecedor fica bloqueado.
 5. Fornecedor envia a prova; produtor aprova ou pede ajuste.
-6. Fornecedor produz e informa o rastreio; o split libera o valor dele.
-7. Produtor acompanha a entrega no painel; tem 7 dias após a entrega para reclamar.
+6. Fornecedor produz, envia ao produtor e registra o rastreio; o saque dele é liberado.
+7. Produtor acompanha a entrega no painel, confirma o recebimento e tem 7 dias após a entrega para reclamar.
+8. No evento, a equipe entrega os itens aos inscritos no check-in quando for o caso.
 
 ### 9.15 Crachás nominais
 
@@ -569,7 +576,8 @@ flowchart LR
 
 1. **Fase 1:** admin cadastra o fornecedor, os produtos, o custo e o markup; convida o fornecedor para o portal.
 2. Fornecedor aceita, faz o cadastro de recebedor no GeffinPay e passa a receber pedidos.
-3. **Fase 2:** fornecedor cadastra e edita produtos, custos e frete; o preço final é recalculado com o markup travado pelo admin.
+3. **Fase 2:** fornecedor cadastra produtos novos, que ficam em **aprovação do admin**; o admin revisa, define o markup e publica.
+4. Fornecedor edita custos e frete dos produtos aprovados; o preço final é recalculado com o markup travado pelo admin.
 
 ## 10. Telas necessárias
 
@@ -636,11 +644,11 @@ flowchart LR
 | O35 | Assistente de IA | Sugestão de preço e lote, resumos |
 | O36 | White label | Domínio, cores, logo, remetente (Premium) |
 | O37 | Plano e cobrança | Plano atual, upgrade, faturas do Premium |
-| O38 | Loja: catálogo | Categorias, busca, preço final por faixa, data estimada de chegada x data do evento |
+| O38 | Loja: catálogo | Categorias, busca, preço final por faixa, data-limite de compra para receber antes do evento |
 | O39 | Loja: produto | Fotos, variações, quantidade, gabarito, upload da arte |
 | O40 | Gerador de crachás | Modelo, campos, prévia com participantes reais, data de corte |
 | O41 | Loja: carrinho e pagamento | Endereço, frete por fornecedor, checkout ou saldo de vendas |
-| O42 | Pedidos da loja | Status, aprovação da prova, rastreio, reclamação |
+| O42 | Pedidos da loja | Status, aprovação da prova, rastreio, confirmação de recebimento, reclamação, notas fiscais |
 | O43 | Upsell sob demanda | Produto do catálogo, preço ao participante, variações, data de corte, pedido consolidado |
 
 ### 10.3 Equipe (PWA)
@@ -683,8 +691,8 @@ flowchart LR
 | F1 | Aceite do convite | Termos e cadastro de recebedor no GeffinPay |
 | F2 | Fila de pedidos | Pedidos novos, aguardando prova, em produção, enviados |
 | F3 | Detalhe do pedido | Download da arte, envio da prova, mudança de status, código de rastreio |
-| F4 | Extrato | Valores retidos, liberados e compensações |
-| F5 | Catálogo (fase 2) | Produtos, variações, custo por faixa, prazos; markup e preço final só para leitura |
+| F4 | Extrato | Saldo com saque bloqueado por pedido (aguardando rastreio), saldo liberado, saques e compensações |
+| F5 | Catálogo (fase 2) | Produtos, variações, custo por faixa, prazos; status de aprovação; markup e preço final só para leitura |
 | F6 | Tabela de frete (fase 2) | Valor e prazo por faixa de CEP ou região |
 
 ### 10.8 Backoffice interno
@@ -698,7 +706,7 @@ flowchart LR
 | B5 | Planos e preços | Configuração de taxas, limites e Enterprise |
 | B6 | Uso e custos | E-mails, IA, armazenamento por conta |
 | B7 | Fornecedores | Cadastro, convite, status do recebedor, prazos de atendimento |
-| B8 | Produtos e markup | Cadastro de produtos (fase 1), markup por produto e padrão por categoria |
+| B8 | Produtos e markup | Cadastro de produtos (fase 1), fila de aprovação de produtos novos (fase 2), markup por produto e padrão por categoria |
 | B9 | Pedidos da loja e disputas | Acompanhamento, atrasos, mediação de reclamações |
 
 ## 11. Comparativo com os concorrentes
@@ -777,11 +785,10 @@ Leitura honesta: com 1 ingresso por pedido, somos os mais baratos entre as taxas
 | Sem API | Produtores maiores podem exigir integração com CRM/ERP | Exportações em CSV; reavaliar para Enterprise |
 | Margem fina em pedidos de R$ 40–55 no cartão parcelado | Pior caso R$ 0,42 (Pro) e R$ 0,09 (Premium) por pedido | Acompanhar mix de meios de pagamento; mensalidade cobre o Premium |
 | Leis de taxa de conveniência por estado | Configuração automática ficou fora do escopo | Aviso no termo de uso e opção de absorver a taxa |
-| Enquadramento fiscal da loja | Revender (comprar e vender) gera ICMS sobre o valor total; intermediar (markup como comissão) tributa só o serviço | Definir com contador antes do lançamento; decide quem emite a nota do produto |
-| Retenção e liberação para o fornecedor no GeffinPay | Pagamento fica retido até o rastreio | Confirmar se o GeffinPay permite split com liberação posterior (custódia) e o prazo máximo |
-| Pagamento com saldo de vendas | Transferência interna entre produtor, fornecedor e plataforma | Confirmar se é possível e se tem custo |
-| Atraso ou qualidade do fornecedor | Item chega depois do evento ou fora da prova | Prazos no contrato, data estimada no catálogo, mediação e compensação |
-| Direitos da arte | Produtor pode enviar logo ou imagem de terceiros | Termo de uso: responsabilidade do produtor pela arte |
+| Nota fiscal da intermediação (decidido: plataforma só intermedeia) | Fornecedor emite a nota do produto e do frete ao produtor; plataforma emite nota de serviço da comissão | Validar com contador o código de serviço (ISS) e o texto dos termos que caracterizam a intermediação |
+| Saque bloqueado do fornecedor até o rastreio | O split é no pagamento; a proteção do produtor depende do bloqueio de saque | Confirmar no GeffinPay o bloqueio por pedido, o estorno com saque bloqueado e quem paga a tarifa no split |
+| Custo da transferência interna (pagamento com saldo) | Transferência é possível; custo desconhecido pode reduzir a margem do markup | Confirmar o custo com o GeffinPay; se houver, cobrir pelo markup como no checkout |
+| Atraso ou qualidade do fornecedor | Item chega depois do evento, sem tempo para entregar no check-in, ou fora da prova | Prazos negociados em contrato, data-limite de compra no catálogo, margem de segurança, mediação e compensação |
 
 ## 13. Fora do escopo
 
